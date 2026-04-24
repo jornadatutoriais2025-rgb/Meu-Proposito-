@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Viva+ Planner Cristão | Propósitos do Casal | Metas Editáveis</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f4f1ea;
+      padding-bottom: 2rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2c5a2e 0%, #1e3a2f 100%);
+      color: white;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      letter-spacing: -0.3px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .online-badge {
+      background: #c9a03d;
+      color: #1e3a2f;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      display: inline-block;
+      margin-left: 12px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.8rem 1.5rem;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1.4rem 1.4rem 1.7rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03), 0 6px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #2c5a2e;
+      border-left: 4px solid #c9a03d;
+      padding-left: 12px;
+    }
+
+    .meta-list, .aprendizado-list, .treino-list, .proposito-list {
+      list-style: none;
+      margin-bottom: 1rem;
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .meta-list li, .aprendizado-list li, .treino-list li, .proposito-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #edf2f7;
+      font-size: 0.95rem;
+      justify-content: space-between;
+    }
+
+    .meta-list li .item-content, .proposito-list li .item-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .meta-list li input[type="checkbox"], .proposito-list li input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #2c5a2e;
+    }
+
+    .proposito-list li input[type="checkbox"] {
+      accent-color: #c9a03d;
+    }
+
+    .remove-item {
+      background: transparent;
+      border: none;
+      color: #c00;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0 6px;
+      border-radius: 20px;
+      transition: 0.2s;
+    }
+    .remove-item:hover {
+      background: #fee2e2;
+      transform: scale(1.1);
+    }
+
+    .add-meta-form, .add-aprendizado-form, .add-treino-form, .add-proposito-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .add-meta-form input, .add-aprendizado-form input, .add-treino-form input, .add-proposito-form input {
+      flex: 2;
+      padding: 10px 12px;
+      border-radius: 60px;
+      border: 1px solid #cfdfed;
+      background: #fafcff;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .add-meta-form input:focus, .add-aprendizado-form input:focus, .add-treino-form input:focus, .add-proposito-form input:focus {
+      outline: none;
+      border-color: #c9a03d;
+      box-shadow: 0 0 0 3px rgba(201, 160, 61, 0.2);
+    }
+
+    .btn-sm {
+      background: #2c5a2e;
+      color: white;
+      border: none;
+      padding: 0 16px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-sm:hover {
+      background: #1e3a2f;
+      transform: scale(0.97);
+    }
+
+    .button {
+      display: inline-block;
+      background: #2c5a2e;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+      text-decoration: none;
+      margin-top: 8px;
+      align-self: flex-start;
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid #2c5a2e;
+      color: #2c5a2e;
+    }
+
+    .button-outline:hover {
+      background: #eef3e6;
+    }
+
+    .button:hover {
+      background: #1e3a2f;
+      transform: translateY(-1px);
+    }
+
+    .timer {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+      font-family: monospace;
+      letter-spacing: 4px;
+      background: #f1f5f9;
+      padding: 0.5rem;
+      border-radius: 50px;
+      margin: 12px 0;
+      color: #1a2c4e;
+    }
+
+    .progress-bar-bg {
+      background: #e2e8f0;
+      border-radius: 40px;
+      height: 12px;
+      width: 100%;
+      margin: 12px 0 6px;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #2c5a2e, #4a8b4c);
+      width: 80%;
+      height: 12px;
+      border-radius: 40px;
+    }
+
+    .chip {
+      background: #eef2ff;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      color: #2c5a2e;
+      display: inline-block;
+    }
+
+    .chip-romance {
+      background: #fef5e6;
+      color: #c9a03d;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .versiculo {
+      background: #f5f0e1;
+      padding: 10px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: #5a4a2e;
+      margin-top: 8px;
+      border-left: 3px solid #c9a03d;
+    }
+
+    .dicas-container {
+      background: #fff9f0;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      border-left: 3px solid #c9a03d;
+    }
+
+    .btn-online {
+      background: #c9a03d;
+      color: #1e3a2f;
+      font-weight: bold;
+      margin-bottom: 12px;
+      align-self: center;
+    }
+    .btn-online:hover {
+      background: #b68b2c;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: #6c7a91;
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 1rem; }
+      .card h3 { font-size: 1.2rem; }
+      .timer { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>✝️ Viva+ Planner Cristão <span class="online-badge" id="statusOnline">🌐 Online</span></h1>
+  <p>Metas pessoais e propósitos do casal totalmente editáveis | Dicas inteligentes</p>
+</header>
+
+<div class="container">
+  <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+    <button class="button btn-online" id="sugestoesGlobaisBtn">🌐 Sugestões Online para Todos os Tópicos</button>
+  </div>
+
+  <div class="dashboard-grid">
+    
+    <!-- CARD 1: METAS DO DIA (com remoção individual) -->
+    <div class="card">
+      <h3>🎯 Meu Propósito Diário</h3>
+      <ul class="meta-list" id="metaList"></ul>
+      <div class="add-meta-form">
+        <input type="text" id="novaMetaInput" placeholder="Ex: Ler a Bíblia, Jejum, Servir..." autocomplete="off">
+        <button class="btn-sm" id="btnAdicionarMeta">+ Criar meta</button>
+      </div>
+      <div class="flex-between" style="margin-top: 12px;">
+        <span class="chip" id="metaCounter">0 metas ativas</span>
+        <span style="font-size: 12px; cursor:pointer; color:#5a6e8a;" id="limparCompletadas">🗑 remover concluídas</span>
+      </div>
+      <div class="versiculo">📖 "Portanto, quer comais quer bebais, fazei tudo para a glória de Deus." 1Co 10:31</div>
+    </div>
+
+    <!-- CARD 2: PROPÓSITO DO CASAL (com remoção individual) -->
+    <div class="card">
+      <h3>💍 Propósito do Casal</h3>
+      <p style="font-size: 0.85rem; color:#c9a03d; margin-bottom: 8px;">✨ "Por isso deixará o homem... e serão os dois uma só carne" (Gênesis 2:24)</p>
+      <ul class="proposito-list" id="propositoList"></ul>
+      <div class="add-proposito-form">
+        <input type="text" id="novoPropositoInput" placeholder="Ex: Orar juntos, Missões, Devocional..." autocomplete="off">
+        <button class="btn-sm" id="btnAdicionarProposito">+ Criar propósito</button>
+      </div>
+      <div class="flex-between" style="margin-top: 12px;">
+        <span class="chip chip-romance" id="propositoCounter">0 propósitos</span>
+        <span style="font-size: 12px; cursor:pointer; color:#c9a03d;" id="limparPropositosCompletos">🗑 remover realizados</span>
+      </div>
+      
+      <div class="dicas-container">
+        <div class="flex-between" style="margin-bottom: 8px;">
+          <strong>🙏 Dicas Cristãs para o Relacionamento</strong>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-sm" id="dicaPertoBtn" style="background:#27ae60;">Perto</button>
+            <button class="btn-sm" id="dicaLongeBtn" style="background:#c9a03d;">Longe</button>
+          </div>
+        </div>
+        <p id="dicaRelacionamentoExtra" style="font-size: 0.8rem; color: #5a4a2e;">💬 Clique para receber orientação bíblica prática.</p>
+      </div>
+    </div>
+
+    <!-- CARD 3: VIDA ESPIRITUAL -->
+    <div class="card">
+      <h3>📖 Vida com Deus</h3>
+      <p><strong>⏰ Tempo em oração hoje:</strong></p>
+      <div class="flex-between"><span>🙌 Minutos orados:</span><strong id="oracaoDisplay">0 min</strong></div>
+      <div class="progress-bar-bg"><div class="progress-fill" id="oracaoProgress" style="width:0%"></div></div>
+      <div><button class="button" id="addOracaoBtn">➕ +10 min de oração</button><button class="button button-outline" id="resetOracaoBtn">Resetar</button></div>
+      <div class="versiculo">"Orai sem cessar." 1 Tessalonicenses 5:17</div>
+    </div>
+
+    <!-- CARD 4: SAÚDE -->
+    <div class="card">
+      <h3>🍏 Templo do Espírito</h3>
+      <p><em>1 Coríntios 6:19 - Vosso corpo é templo do Espírito Santo.</em></p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="button" id="sugerirCardapioBtn">✨ Cardápio saudável</button>
+        <button class="button button-outline" id="sugerirOvoLactoBtn">🥚 Opção vegetariana</button>
+      </div>
+      <button class="button button-outline" id="receitaSaundavelBtn">📖 Receita nutritiva</button>
+      <div id="cardapioSugestao" style="margin-top: 12px; background:#f8fafc; padding: 10px; border-radius: 20px; font-size:0.85rem;"></div>
+    </div>
+
+    <!-- CARD 5: APRENDIZADO -->
+    <div class="card">
+      <h3>📚 Desenvolvendo talentos</h3>
+      <ul class="aprendizado-list" id="aprendizadoList"></ul>
+      <div class="add-aprendizado-form">
+        <input type="text" id="novoAprendizadoInput" placeholder="Ex: Hebraico, Teologia, Louvor..." autocomplete="off">
+        <button class="btn-sm" id="btnAdicionarAprendizado">+ Adicionar</button>
+      </div>
+      <div class="flex-between"><span class="chip" id="aprendizadoCounter">0 objetivos</span>
+      <span style="font-size:12px; cursor:pointer; color:#5a6e8a;" id="limparAprendizadoCompleto">🗑 limpar</span></div>
+      <div class="versiculo">"Serve ao Senhor com alegria." Salmo 100:2</div>
+    </div>
+
+    <!-- CARD 6: TREINO -->
+    <div class="card">
+      <h3>💪 Cuidando do corpo</h3>
+      <ul class="treino-list" id="treinoList"></ul>
+      <div class="add-treino-form">
+        <input type="text" id="novoTreinoInput" placeholder="Ex: Caminhada, alongamento..." autocomplete="off">
+        <button class="btn-sm" id="btnAdicionarTreino">+ Criar treino</button>
+      </div>
+      <div class="flex-between"><span class="chip" id="treinoCounter">0 treinos</span>
+      <span style="font-size:12px; cursor:pointer; color:#5a6e8a;" id="removerTreinoCompleto">🗑 limpar</span></div>
+      <button class="button button-outline" id="sugerirTreinoBtn">⚡ Sugestão saudável</button>
+    </div>
+
+    <!-- CARD 7: TEMPO -->
+    <div class="card">
+      <h3>⏱ Mordomia do tempo</h3>
+      <button class="button" id="abrirAgendaBtn">📅 Organizar dia</button>
+      <div id="agendaPreview" style="margin-top: 12px; background:#f9f9ff; border-radius: 16px; padding: 10px; font-size:0.8rem;"></div>
+      <div class="versiculo">"Ensina-nos a contar os nossos dias." Salmo 90:12</div>
+    </div>
+
+    <!-- CARD 8: RELACIONAMENTO & HUMOR -->
+    <div class="card">
+      <h3>❤️ Amor e Perdão</h3>
+      <div class="flex-between"><span>🙏 Estado espiritual:</span>
+        <select id="humorSelect">
+          <option>Alegre no Senhor</option><option>Em paz</option><option>Precisando de oração</option><option>Grato a Deus</option>
+        </select>
+      </div>
+      <p id="registroHumor" class="relogio-mini">Estado: Alegre no Senhor</p>
+      <button class="button button-outline" id="dicaRelacionamentoBtn">💬 Palavra de edificação</button>
+      <div class="versiculo">"Antes, sede bondosos uns para com os outros." Efésios 4:32</div>
+    </div>
+
+    <!-- CARD 9: ESTUDO BÍBLICO -->
+    <div class="card">
+      <h3>📖 Estudo Bíblico</h3>
+      <div class="flex-between"><span>⏳ Tempo de leitura hoje:</span><strong id="estudoHorasDisplay">0h / 1h</strong></div>
+      <div class="progress-bar-bg"><div class="progress-fill" id="estudoProgressFill" style="width:0%"></div></div>
+      <div><button class="button" id="addEstudoBtn">+20 min estudo</button><button class="button button-outline" id="resetEstudoBtn">Resetar</button></div>
+    </div>
+
+    <!-- CARD 10: POMODORO -->
+    <div class="card">
+      <h3>🍅 Foco com propósito</h3>
+      <div class="timer" id="timerDisplay">25:00</div>
+      <div><button class="button" id="pomodoroStartBtn">▶ Iniciar</button><button class="button button-outline" id="pomodoroPauseBtn">⏸ Pausar</button><button class="button button-outline" id="pomodoroResetBtn">🔄 Reset</button></div>
+    </div>
+
+    <!-- CARD 11: CONSISTÊNCIA -->
+    <div class="card">
+      <h3>📈 Crescimento espiritual</h3>
+      <div class="flex-between"><span>🔥 Metas cumpridas:</span><strong id="consistenciaPercent">0%</strong></div>
+      <div class="progress-bar-bg"><div class="progress-fill" id="consistenciaFill" style="width:0%"></div></div>
+      <p id="progressoMsg">✅ Você completou <span id="totalMetasCompletas">0</span> metas hoje</p>
+      <button class="button button-outline" id="simularConclusaoMetaBtn">✔️ Marcar todas concluídas</button>
+    </div>
+  </div>
+  <footer>✝️ "Tudo o que fizerem, façam de todo o coração, como para o Senhor." Colossenses 3:23</footer>
+</div>
+
+<script>
+  // ========== METAS PESSOAIS (COM REMOÇÃO INDIVIDUAL) ==========
+  let metas = [];
+  function carregarMetas() {
+    const stored = localStorage.getItem('viva_metas_cristao');
+    metas = stored ? JSON.parse(stored) : [
+      { id: Date.now()+1, texto: "Ler a Bíblia (1 capítulo)", concluida: false },
+      { id: Date.now()+2, texto: "Oração e gratidão (10 min)", concluida: false },
+      { id: Date.now()+3, texto: "Praticar bondade com alguém", concluida: false }
+    ];
+    renderizarMetas();
+    atualizarContadorMetas();
+    atualizarProgressoConsistencia();
+  }
+  function salvarMetas() { localStorage.setItem('viva_metas_cristao', JSON.stringify(metas)); }
+  function renderizarMetas() {
+    const container = document.getElementById('metaList');
+    if(!container) return;
+    container.innerHTML = '';
+    metas.forEach(meta => {
+      const li = document.createElement('li');
+      
+      const divContent = document.createElement('div');
+      divContent.className = 'item-content';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = meta.concluida;
+      cb.addEventListener('change', () => { meta.concluida = cb.checked; salvarMetas(); renderizarMetas(); atualizarContadorMetas(); atualizarProgressoConsistencia(); });
+      const span = document.createElement('span'); span.textContent = meta.texto; span.style.textDecoration = meta.concluida ? 'line-through' : 'none';
+      divContent.appendChild(cb);
+      divContent.appendChild(span);
+      
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = '✖';
+      removeBtn.className = 'remove-item';
+      removeBtn.onclick = () => { 
+        metas = metas.filter(m => m.id !== meta.id);
+        salvarMetas();
+        renderizarMetas();
+        atualizarContadorMetas();
+        atualizarProgressoConsistencia();
+      };
+      
+      li.appendChild(divContent);
+      li.appendChild(removeBtn);
+      container.appendChild(li);
+    });
+    document.getElementById('totalMetasCompletas').innerText = metas.filter(m=>m.concluida).length;
+  }
+  function adicionarMeta(t) { if(!t.trim()) return; metas.push({ id:Date.now(), texto:t.trim(), concluida:false }); salvarMetas(); renderizarMetas(); atualizarContadorMetas(); atualizarProgressoConsistencia(); }
+  function limparMetasCompletadas() { metas = metas.filter(m=>!m.concluida); salvarMetas(); renderizarMetas(); atualizarContadorMetas(); atualizarProgressoConsistencia(); }
+  function atualizarContadorMetas() { const ativas = metas.filter(m=>!m.concluida).length; document.getElementById('metaCounter').innerText = `${ativas} ativas / ${metas.length} total`; }
+  function atualizarProgressoConsistencia() {
+    if(metas.length===0){ document.getElementById('consistenciaPercent').innerText='0%'; document.getElementById('consistenciaFill').style.width='0%'; return; }
+    let concluidas = metas.filter(m=>m.concluida).length;
+    let percent = Math.floor((concluidas/metas.length)*100);
+    document.getElementById('consistenciaPercent').innerText = `${percent}%`;
+    document.getElementById('consistenciaFill').style.width = `${percent}%`;
+    let msg = document.getElementById('progressoMsg');
+    if(percent===100) msg.innerHTML = '🎉 Glória a Deus! Todas as metas cumpridas! 🎉';
+    else if(percent>=60) msg.innerHTML = '🔥 Continue firme, o Senhor te fortalece!';
+    else msg.innerHTML = `✨ Você completou ${concluidas} de ${metas.length} metas. Avance com fé!`;
+  }
+  function simularConclusaoGeral() { metas.forEach(m=>m.concluida=true); salvarMetas(); renderizarMetas(); atualizarContadorMetas(); atualizarProgressoConsistencia(); }
+
+  // ========== PROPÓSITOS DO CASAL (COM REMOÇÃO INDIVIDUAL) ==========
+  let propositos = [];
+  function carregarPropositos() {
+    const stored = localStorage.getItem('viva_propositos_casais');
+    propositos = stored ? JSON.parse(stored) : [
+      { id: 1, texto: "Orar juntos todos os dias", concluido: false },
+      { id: 2, texto: "Servir em obra missionária", concluido: false },
+      { id: 3, texto: "Ler a Bíblia como casal", concluido: false }
+    ];
+    renderizarPropositos();
+  }
+  function salvarPropositos() { localStorage.setItem('viva_propositos_casais', JSON.stringify(propositos)); }
+  function renderizarPropositos() {
+    const container = document.getElementById('propositoList');
+    if(!container) return;
+    container.innerHTML = '';
+    propositos.forEach(p => {
+      const li = document.createElement('li');
+      const divContent = document.createElement('div');
+      divContent.className = 'item-content';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = p.concluido;
+      cb.addEventListener('change', () => { p.concluido = cb.checked; salvarPropositos(); renderizarPropositos(); atualizarContadorPropositos(); });
+      const span = document.createElement('span'); span.textContent = p.texto; span.style.textDecoration = p.concluido ? 'line-through' : 'none';
+      divContent.appendChild(cb);
+      divContent.appendChild(span);
+      
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = '✖';
+      removeBtn.className = 'remove-item';
+      removeBtn.onclick = () => { 
+        propositos = propositos.filter(prop => prop.id !== p.id);
+        salvarPropositos();
+        renderizarPropositos();
+        atualizarContadorPropositos();
+      };
+      
+      li.appendChild(divContent);
+      li.appendChild(removeBtn);
+      container.appendChild(li);
+    });
+    atualizarContadorPropositos();
+  }
+  function adicionarProposito(t) { if(!t.trim()) return; propositos.push({ id:Date.now(), texto:t.trim(), concluido:false }); salvarPropositos(); renderizarPropositos(); }
+  function limparPropositosCompletos() { propositos = propositos.filter(p=>!p.concluido); salvarPropositos(); renderizarPropositos(); }
+  function atualizarContadorPropositos() { let pendentes = propositos.filter(p=>!p.concluido).length; document.getElementById('propositoCounter').innerHTML = `${pendentes} ativos / ${propositos.length} total`; }
+
+  // ========== DICAS CRISTÃS PERTO / LONGE ==========
+  const dicasPerto = [
+    "🙏 Cultivem momentos com Deus juntos: reservem um tempo para oração e leitura da Bíblia. Fortalece a união e o amor. (1 Coríntios 13)",
+    "💎 Qualidade acima de quantidade: mesmo com rotina corrida, priorizem conversas sem celular, jantar juntos, ouvir um ao outro.",
+    "🤝 Demonstrem carinho físico e emocional: abraços, palavras de afirmação e pequenos gestos diários.",
+    "🕊️ Pratiquem o perdão rápido: não deixem o dia terminar com ira (Efésios 4:26).",
+    "🗣️ Tenham conversas honestas: falem sobre sentimentos, sonhos e dificuldades com transparência."
+  ];
+  const dicasLonge = [
+    "📱 Mantenham comunicação constante e saudável: mensagens com qualidade, áudios ou chamadas.",
+    "🙏 Orem um pelo outro mesmo distantes: união espiritual traz segurança e paz.",
+    "🔒 Evitem inseguranças desnecessárias: confiança é essencial, sem ciúmes exagerados.",
+    "🎬 Criem 'rotinas juntos à distância': assistir algo ao mesmo tempo, ler a Bíblia juntos por chamada.",
+    "🎁 Surpreendam mesmo de longe: mensagem inesperada, carta ou pequeno presente demonstra cuidado."
+  ];
+  function dicaPerto() { const texto = dicasPerto[Math.floor(Math.random() * dicasPerto.length)]; document.getElementById('dicaRelacionamentoExtra').innerHTML = `💒 PERTO: ${texto}`; }
+  function dicaLonge() { const texto = dicasLonge[Math.floor(Math.random() * dicasLonge.length)]; document.getElementById('dicaRelacionamentoExtra').innerHTML = `🌙 LONGE: ${texto}`; }
+
+  // ========== OUTROS MÓDULOS (ORAÇÃO, ESTUDO, APRENDIZADO, TREINO, NUTRIÇÃO) ==========
+  let oracaoMinutos = 0;
+  function atualizarOracao() { document.getElementById('oracaoDisplay').innerText = `${oracaoMinutos} min`; let p = Math.min(100, (oracaoMinutos/60)*100); document.getElementById('oracaoProgress').style.width=`${p}%`; }
+  function addOracao() { oracaoMinutos = Math.min(oracaoMinutos+10, 60); atualizarOracao(); localStorage.setItem('viva_oracao', oracaoMinutos); }
+  function resetOracao() { oracaoMinutos = 0; atualizarOracao(); localStorage.setItem('viva_oracao', 0); }
+
+  let estudoMinutos = 0;
+  function atualizarDisplayEstudo() { let h = (estudoMinutos/60).toFixed(1); document.getElementById('estudoHorasDisplay').innerHTML=`${h}h / 1h`; let p=Math.min(100,(estudoMinutos/60)*100); document.getElementById('estudoProgressFill').style.width=`${p}%`; }
+  function adicionarEstudo() { estudoMinutos = Math.min(estudoMinutos+20,60); atualizarDisplayEstudo(); localStorage.setItem('viva_estudo_biblia', estudoMinutos); }
+  function resetEstudo() { estudoMinutos=0; atualizarDisplayEstudo(); localStorage.setItem('viva_estudo_biblia',0); }
+
+  let aprendizados = [];
+  function carregarAprendizados() {
+    const stored = localStorage.getItem('viva_aprendizado_cristao');
+    aprendizados = stored ? JSON.parse(stored) : [{ id:1, texto:"Teologia Básica" }, { id:2, texto:"Liderança Cristã" }, { id:3, texto:"Hebraico para estudo" }];
+    renderizarAprendizados();
+  }
+  function renderizarAprendizados() {
+    const container = document.getElementById('aprendizadoList');
+    container.innerHTML = '';
+    aprendizados.forEach(a => {
+      const li = document.createElement('li');
+      const span = document.createElement('span'); span.textContent = a.texto; span.style.flex = '1';
+      const remove = document.createElement('button'); remove.textContent = '✖'; remove.className = 'remove-item';
+      remove.onclick = () => { aprendizados = aprendizados.filter(ap=>ap.id!==a.id); salvarAprendizados(); renderizarAprendizados(); atualizarContadorAprendizado(); };
+      li.appendChild(span); li.appendChild(remove); container.appendChild(li);
+    });
+    atualizarContadorAprendizado();
+  }
+  function adicionarAprendizado(t) { if(!t.trim()) return; aprendizados.push({ id:Date.now(), texto:t.trim() }); salvarAprendizados(); renderizarAprendizados(); }
+  function limparTodosAprendizados() { aprendizados = []; salvarAprendizados(); renderizarAprendizados(); }
+  function salvarAprendizados() { localStorage.setItem('viva_aprendizado_cristao', JSON.stringify(aprendizados)); }
+  function atualizarContadorAprendizado() { document.getElementById('aprendizadoCounter').innerText = `${aprendizados.length} objetivo(s)`; }
+
+  let treinos = [];
+  function carregarTreinos() {
+    const stored = localStorage.getItem('viva_treinos_cristao');
+    treinos = stored ? JSON.parse(stored) : [{ id:1, texto:"Caminhada 30 min" }, { id:2, texto:"Alongamento e oração" }];
+    renderizarTreinos();
+  }
+  function renderizarTreinos() {
+    const container = document.getElementById('treinoList');
+    container.innerHTML = '';
+    treinos.forEach(t => {
+      const li = document.createElement('li');
+      const span = document.createElement('span'); span.textContent = t.texto; span.style.flex = '1';
+      const remove = document.createElement('button'); remove.textContent = '✖'; remove.className = 'remove-item';
+      remove.onclick = () => { treinos = treinos.filter(tr=>tr.id!==t.id); salvarTreinos(); renderizarTreinos(); atualizarContadorTreino(); };
+      li.appendChild(span); li.appendChild(remove); container.appendChild(li);
+    });
+    atualizarContadorTreino();
+  }
+  function adicionarTreino(t) { if(!t.trim()) return; treinos.push({ id:Date.now(), texto:t.trim() }); salvarTreinos(); renderizarTreinos(); }
+  function limparTodosTreinos() { treinos = []; salvarTreinos(); renderizarTreinos(); }
+  function salvarTreinos() { localStorage.setItem('viva_treinos_cristao', JSON.stringify(treinos)); }
+  function atualizarContadorTreino() { document.getElementById('treinoCounter').innerText = `${treinos.length} treino(s)`; }
+  function sugestaoTreinoRapido() { alert("🏃 Sugestão: Caminhada ao ar livre agradecendo a criação de Deus."); }
+
+  // NUTRIÇÃO
+  function sugerirCardapioGeral() { document.getElementById('cardapioSugestao').innerHTML = "🥑 Café: Pão integral + fruta | Almoço: Frango grelhado com salada | Jantar: Sopa de legumes."; }
+  function sugerirOvolactovegetariano() { document.getElementById('cardapioSugestao').innerHTML = "🥚 Café: Iogurte + granola | Almoço: Omelete de queijo com brócolis | Jantar: Macarrão integral com legumes."; }
+  function receitaSaudavel() { document.getElementById('cardapioSugestao').innerHTML = "📖 Receita: Salada de quinoa, pepino, tomate, azeite, limão e hortelã."; }
+
+  // POMODORO
+  let pomodoroTime=1500, pomodoroInterval=null;
+  function updateTimer() { let m=Math.floor(pomodoroTime/60), s=pomodoroTime%60; document.getElementById('timerDisplay').innerText=`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`; }
+  function startPomo() { if(pomodoroInterval) clearInterval(pomodoroInterval); pomodoroInterval = setInterval(()=>{ if(pomodoroTime<=0){ clearInterval(pomodoroInterval); alert("⏰ Tempo concluído! Descanse e glorifique a Deus."); pomodoroTime=1500; updateTimer(); } else { pomodoroTime--; updateTimer(); } },1000); }
+  function pausePomo() { if(pomodoroInterval){ clearInterval(pomodoroInterval); pomodoroInterval=null; } }
+  function resetPomo() { if(pomodoroInterval) clearInterval(pomodoroInterval); pomodoroTime=1500; updateTimer(); }
+
+  // AGENDA, HUMOR
+  function abrirAgenda() { let h=new Date().getHours(); let s=h<12?"🌅 Manhã: oração, leitura bíblica, trabalho com excelência":(h<18?"☀️ Tarde: estudo da palavra, ajudar alguém":"🌙 Noite: gratidão, oração em família"); document.getElementById('agendaPreview').innerHTML=`📋 ${s}<br>⏰ Organize com sabedoria.`; }
+  const humorSelect = document.getElementById('humorSelect'), registroHumor = document.getElementById('registroHumor');
+  function atualizarHumor() { let val=humorSelect.value; registroHumor.innerHTML=`🙏 Estado: ${val}`; localStorage.setItem('viva_humor_cristao',val); }
+  function carregarHumor() { let hs=localStorage.getItem('viva_humor_cristao'); if(hs){ humorSelect.value=hs; registroHumor.innerHTML=`🙏 Estado: ${hs}`; } }
+  function dicaRelacionamentoGeral() { let dicas=["💖 O amor é paciente - 1Co 13","🙏 Ore pelo seu cônjuge","📖 Leiam Provérbios 31"]; alert(`💌 ${dicas[Math.floor(Math.random()*dicas.length)]}`); }
+
+  // SUGESTÕES ONLINE GLOBAIS
+  async function sugestoesOnlineGlobais() {
+    if (!navigator.onLine) {
+      alert("📡 Você está offline. Conecte-se à internet para receber sugestões atualizadas.");
+      return;
+    }
+    const sugestoes = {
+      metas: ["Organize um momento de adoração em família", "Pratique a gratidão listando 5 bênçãos", "Estude um capítulo de Provérbios"],
+      casalPerto: dicasPerto,
+      casalLonge: dicasLonge,
+      nutricao: ["Faça uma refeição colorida com vegetais da estação", "Beba 2 litros de água hoje", "Evite alimentos industrializados"],
+      aprendizado: ["Estude sobre a história da Igreja Primitiva", "Aprenda uma música de louvor no violão", "Faça um curso online de teologia"],
+      treino: ["Pratique 15 minutos de alongamento e oração", "Caminhe enquanto ouve um louvor", "Treino HIIT leve em casa"]
+    };
+    const metaSug = sugestoes.metas[Math.floor(Math.random() * sugestoes.metas.length)];
+    const casalPertoSug = sugestoes.casalPerto[Math.floor(Math.random() * sugestoes.casalPerto.length)];
+    const casalLongeSug = sugestoes.casalLonge[Math.floor(Math.random() * sugestoes.casalLonge.length)];
+    const nutriSug = sugestoes.nutricao[Math.floor(Math.random() * sugestoes.nutricao.length)];
+    const aprendSug = sugestoes.aprendizado[Math.floor(Math.random() * sugestoes.aprendizado.length)];
+    const treinoSug = sugestoes.treino[Math.floor(Math.random() * sugestoes.treino.length)];
+    
+    alert(`✨ SUGESTÕES ONLINE PARA VOCÊ ✨\n\n📌 META DO DIA: ${metaSug}\n💍 CASAL (QUANDO JUNTOS): ${casalPertoSug}\n💍 CASAL (À DISTÂNCIA): ${casalLongeSug}\n🍏 SAÚDE: ${nutriSug}\n📚 APRENDIZADO: ${aprendSug}\n💪 TREINO: ${treinoSug}`);
+    const random = Math.random() > 0.5 ? dicasPerto : dicasLonge;
+    const dicaAleatoria = random[Math.floor(Math.random() * random.length)];
+    document.getElementById('dicaRelacionamentoExtra').innerHTML = `🌐 SUGESTÃO ONLINE: ${dicaAleatoria}`;
+  }
+
+  // INICIALIZAÇÃO
+  function carregarDadosSalvos() {
+    const sOracao = localStorage.getItem('viva_oracao'); if(sOracao) oracaoMinutos = parseInt(sOracao); atualizarOracao();
+    const sEstudo = localStorage.getItem('viva_estudo_biblia'); if(sEstudo) estudoMinutos = parseInt(sEstudo); atualizarDisplayEstudo();
+    carregarHumor();
+  }
+
+  function init() {
+    carregarMetas(); carregarPropositos(); carregarAprendizados(); carregarTreinos(); carregarDadosSalvos();
+    document.getElementById('btnAdicionarMeta').onclick = () => { adicionarMeta(document.getElementById('novaMetaInput').value); document.getElementById('novaMetaInput').value=''; };
+    document.getElementById('limparCompletadas').onclick = limparMetasCompletadas;
+    document.getElementById('btnAdicionarProposito').onclick = () => { adicionarProposito(document.getElementById('novoPropositoInput').value); document.getElementById('novoPropositoInput').value=''; };
+    document.getElementById('limparPropositosCompletos').onclick = limparPropositosCompletos;
+    document.getElementById('dicaPertoBtn').onclick = dicaPerto;
+    document.getElementById('dicaLongeBtn').onclick = dicaLonge;
+    document.getElementById('btnAdicionarAprendizado').onclick = () => { adicionarAprendizado(document.getElementById('novoAprendizadoInput').value); document.getElementById('novoAprendizadoInput').value=''; };
+    document.getElementById('limparAprendizadoCompleto').onclick = limparTodosAprendizados;
+    document.getElementById('btnAdicionarTreino').onclick = () => { adicionarTreino(document.getElementById('novoTreinoInput').value); document.getElementById('novoTreinoInput').value=''; };
+    document.getElementById('removerTreinoCompleto').onclick = limparTodosTreinos;
+    document.getElementById('sugerirTreinoBtn').onclick = sugestaoTreinoRapido;
+    document.getElementById('sugerirCardapioBtn').onclick = sugerirCardapioGeral;
+    document.getElementById('sugerirOvoLactoBtn').onclick = sugerirOvolactovegetariano;
+    document.getElementById('receitaSaundavelBtn').onclick = receitaSaudavel;
+    document.getElementById('abrirAgendaBtn').onclick = abrirAgenda;
+    document.getElementById('dicaRelacionamentoBtn').onclick = dicaRelacionamentoGeral;
+    document.getElementById('addEstudoBtn').onclick = adicionarEstudo;
+    document.getElementById('resetEstudoBtn').onclick = resetEstudo;
+    document.getElementById('addOracaoBtn').onclick = addOracao;
+    document.getElementById('resetOracaoBtn').onclick = resetOracao;
+    document.getElementById('pomodoroStartBtn').onclick = startPomo;
+    document.getElementById('pomodoroPauseBtn').onclick = pausePomo;
+    document.getElementById('pomodoroResetBtn').onclick = resetPomo;
+    document.getElementById('simularConclusaoMetaBtn').onclick = simularConclusaoGeral;
+    document.getElementById('sugestoesGlobaisBtn').onclick = sugestoesOnlineGlobais;
+    if(humorSelect) humorSelect.addEventListener('change', atualizarHumor);
+    updateTimer(); abrirAgenda();
+    const badge = document.getElementById('statusOnline');
+    if(navigator.onLine) badge.innerText = '🌐 Online'; else badge.innerText = '⚠️ Offline';
+    window.addEventListener('online', () => badge.innerText = '🌐 Online');
+    window.addEventListener('offline', () => badge.innerText = '⚠️ Offline');
+  }
+  init();
+</script>
+</body>
+</html>
